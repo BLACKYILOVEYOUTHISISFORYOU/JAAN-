@@ -1,59 +1,27 @@
-# JAAN — MIDNIGHT BOTANICAL ANNIVERSARY WEBSITE
+# JAAN — ROSEWATER SILK & VELVET PLUM APOLOGY WEBSITE
 
-Password: 1234
+Password: 2024
 
-## Completely new theme
-This version is not the previous pastel/glass design.
-Theme: Midnight Botanical / Cinematic Love Letter
+## Theme
+Rosewater Silk, Ivory & Velvet Plum — A heartfelt apology letter and keepsake experience made for Jaan.
 
 Palette:
-- ink black
-- deep forest green
-- champagne gold
-- wine
-- dusty rose
-- cream
+- porcelain ivory (#fdf8f5)
+- rosewater blush (#f6e4e7)
+- velvet rose (#8e2d4c)
+- deep plum (#290e19)
+- champagne rose-gold (#e8c3b3)
 
 Fonts:
-- DM Serif Display
-- Cormorant Garamond
-- Sora
+- Fraunces
+- Caveat
+- Plus Jakarta Sans
 
-## GIF 6
-GIF 6 is NOT included and is NOT referenced.
+## Media Included
+- GIFs in `assets/`: 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14 (6.gif is not included or referenced)
+- Videos: `vdo1.mp4`, `vdo2.mp4`, `vdo3.mp4`, `vdo4.mp4`
+- Background music: `music.mp3` (pauses automatically when a video plays and resumes when the video ends)
 
-Used GIFs:
-1,2,3,4,5,7,8,9,10,11,12,13,14
-
-## Four videos
-There are four dedicated video slots:
-
-1. vdo1.mp4
-2. vd2.mp4 (with fallback support for vdo2.mp4)
-3. vdo3.mp4
-4. vdo 4.mp4 (with fallback support for vdo4.mp4)
-
-Put the files beside index.html.
-
-Each video has its own circular Play/Pause button.
-
-### Music handoff
-- Background song: music.mp3
-- When a video starts, music.mp3 pauses automatically.
-- When that video ends, music resumes if it was playing before.
-- The navigation has a music button after login so the user can pause/play music manually.
-
-## Important
-The video files were not included in this ZIP because they were not uploaded in this turn.
-Just copy your four MP4 files into the same folder as index.html.
-
-## Game
-Jaan's Tiny Love Quest remains included.
-
-## Last buttons
-The six buttons now trigger:
-- animated sparkle bursts
-- a smooth scroll to a dedicated message stage
-- a different romantic message for each button
-- a circular animated background
-- an animated reveal of the message
+## Vercel Deployment
+- Static root (`index.html`, `styles.css`, `script.js`, `assets/`, `music.mp3`, `vdo1.mp4`–`vdo4.mp4`)
+- Visit tracking endpoint at `api/visit.js` (uses `@neondatabase/serverless` with `DATABASE_URL`)

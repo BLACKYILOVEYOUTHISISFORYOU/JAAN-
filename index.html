@@ -3,578 +3,666 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17223b">
-  <title>For My Wifey Jaan 😇</title>
+  <meta name="theme-color" content="#2d101c">
+  <title>I'm Sorry, Jaan 😇 — Please Read This</title>
+  <meta name="description" content="A quiet, honest apology made with all my heart for Jaan.">
+  <meta property="og:title" content="For My Jaan 😇 — Please Read This">
+  <meta property="og:description" content="An honest apology from the heart. Unlock with our year.">
+  <meta property="og:type" content="website">
 
-  <!-- Completely different typography from the previous version -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="locked">
 
-  <!-- =========================================
-       POST-PASSWORD FLOWER BLOOM
-  ========================================== -->
-  <div id="welcomeBloom" class="welcome-bloom">
-    <div class="bloom-bg"></div>
-    <div class="flower-field" id="flowerField"></div>
-    <div class="welcome-content">
-      <div class="jaan-orbit">✦</div>
-      <div class="jaan-face">😇</div>
-      <p class="welcome-small">welcome, jaan</p>
-      <h2>Hi, my<br><em>beautiful girl.</em></h2>
-      <div class="welcome-line"></div>
-      <p class="welcome-note">This little world is yours.</p>
-      <button id="enterMemory" class="enter-memory">open our story <span>↓</span></button>
-    </div>
-    <div class="petal-pulse">♡</div>
-  </div>
-
+  <!-- Ambient floating petals (subtle across lock + welcome) -->
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
 
   <!-- =========================================
-       INTRO / PASSWORD
+       01. PASSWORD LOCK SCREEN (2024)
   ========================================== -->
-  <div id="intro" class="intro">
-    <div class="intro-grid"></div>
-    <div class="intro-stars" id="introStars"></div>
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="intro-glow intro-glow-a" aria-hidden="true"></div>
+    <div class="intro-glow intro-glow-b" aria-hidden="true"></div>
+    <div class="intro-stars" id="introStars" aria-hidden="true"></div>
 
     <div class="intro-top">
-      <span>14 / 08 / 26</span>
-      <span>private collection no. 02</span>
+      <span>PRIVATE NOTE FOR JAAN</span>
+      <span>G ♡ J</span>
     </div>
 
-    <div class="intro-center">
-      <div class="seal">G <span>♡</span> J</div>
-      <p class="micro">A little place that belongs only to us</p>
-      <h1>For My Wifey<br><i>Jaan 😇</i></h1>
-      <p class="intro-text">There are some memories I don't want to keep inside a camera roll.</p>
-
-      <div class="unlock">
-        <input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="• • • •" aria-label="Secret code">
-        <button id="enterBtn">Enter <span>↗</span></button>
+    <main class="intro-card" id="introCard">
+      <div class="crest">
+        <span class="crest-ring"></span>
+        <span class="crest-text">G <i>♡</i> J</span>
       </div>
 
-      <p id="wrong" class="wrong">Not quite. Try our little secret again.</p>
-      <span class="hint">hint: four tiny numbers</span>
-    </div>
+      <p class="eyebrow">A Quiet Apology</p>
+      <h1 id="lockTitle">For My <em>Jaan 😇</em></h1>
+      <p class="intro-lead">
+        Before you stay mad at me… please unlock this little space I made just for you.
+      </p>
+
+      <!-- 4-digit PIN display + hidden/accessible input -->
+      <div class="pin-wrap">
+        <div class="pin-dots" id="pinDots" aria-hidden="true">
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+          <span class="pin-slot"></span>
+        </div>
+
+        <div class="unlock">
+          <input
+            id="password"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="one-time-code"
+            placeholder="2024?"
+            aria-label="Enter 4-digit passcode"
+          >
+          <button id="enterBtn" type="button">
+            <span>Unlock</span>
+            <i aria-hidden="true">→</i>
+          </button>
+        </div>
+
+        <!-- Touch-friendly keypad for mobile -->
+        <div class="keypad" aria-label="Numeric keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-action" data-action="clear" aria-label="Clear">CLR</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-action" data-action="back" aria-label="Backspace">⌫</button>
+        </div>
+      </div>
+
+      <p id="wrong" class="wrong" role="status" aria-live="polite">Not quite, Jaan — try the year we chose each other.</p>
+      <p class="hint">Hint: the 4-digit year our story began</p>
+    </main>
 
     <div class="intro-bottom">
-      <span>two years of us</span>
-      <span>scrolling into forever</span>
+      <span>made with honesty &amp; love</span>
+      <span>for your eyes only</span>
     </div>
   </div>
 
   <!-- =========================================
-       SITE
+       02. POST-UNLOCK ENVELOPE WELCOME
   ========================================== -->
-  <div id="pageVeil" class="page-veil"></div>
+  <div id="welcomeBloom" class="welcome-bloom" aria-hidden="true">
+    <div class="bloom-bg"></div>
+    <div class="flower-field" id="flowerField"></div>
 
+    <div class="envelope-card">
+      <div class="wax-badge">😇</div>
+      <p class="eyebrow dark">Unlocked</p>
+      <h2>Hey, <em>Jaan…</em></h2>
+      <p class="welcome-note">
+        Please take a slow breath before scrolling. I wrote every word here because I'm truly sorry — and because your heart matters more to me than my own doubts.
+      </p>
+      <button id="enterMemory" class="btn-primary" type="button">
+        <span>Open My Apology</span>
+        <i>♡</i>
+      </button>
+      <span class="audio-tip">tap to start gentle music with this note ♫</span>
+    </div>
+  </div>
+
+  <!-- =========================================
+       03. MAIN WEBSITE
+  ========================================== -->
   <div id="app" class="app hidden">
 
-    <header class="nav">
-      <a class="nav-logo" href="#top">GJ<span></span></a>
-      <div class="nav-links">
-        <a href="#letter">the letter</a>
-        <a href="#gallery">the little things</a>
-        <a href="#story">our story</a>
-        <a href="#ending">always</a>
-      </div>
+    <!-- Floating glass navigation -->
+    <header class="nav" id="navbar">
+      <a class="nav-logo" href="#top">
+        <span class="logo-mark">G ♡ J</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#letter">Apology</a>
+        <a href="#promises">Promises</a>
+        <a href="#gallery">Memories</a>
+        <a href="#films">Films</a>
+        <a href="#quest">Peace Treaty</a>
+        <a href="#ending">Forgive Me?</a>
+      </nav>
+
       <div class="nav-actions">
-        <span id="scrollPercent" class="scroll-percent">00%</span>
-        <button id="soundBtn" class="sound">music ♫</button>
+        <span id="scrollPercent" class="scroll-pill" title="Reading progress">00%</span>
+        <button id="soundBtn" class="sound-pill" type="button" aria-label="Toggle background music">
+          <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sound-label">Music</span>
+        </button>
       </div>
     </header>
 
-    <!-- HERO: editorial/cinematic, not a conventional romantic hero -->
-    <section id="top" class="cover">
-      <div class="cover-copy" data-motion>
-        <p class="issue">ISSUE 02 · THE ANNIVERSARY EDITION</p>
-        <h2>Two years<br><span>of choosing</span><br>you.</h2>
-        <div class="cover-rule"></div>
-        <p class="cover-description">
-          A small digital magazine about my favorite person,
-          my favorite memories, and the future I still want to discover with you.
-        </p>
-        <a href="#letter" class="arrow-link">open the story <b>↓</b></a>
-      </div>
+    <!-- HERO SECTION -->
+    <section id="top" class="hero">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
 
-      <div class="cover-art" data-motion>
-        <div class="art-shadow"></div>
-        <div class="art-frame">
-          <img src="assets/14.gif" alt="Cute couple">
-          <span class="art-note">you make ordinary<br>days feel golden.</span>
-          <span class="art-number">02</span>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="pill-tag">From Kalyan · To My Wifey Jaan</div>
+          <h1>I'm really<br>sorry, <em>Jaan.</em></h1>
+          <p class="hero-sub">
+            I spoke badly about myself again, knowing how much you hate hearing it.
+            And worse — I forgot that putting myself down is putting down
+            <strong>your choice</strong>, because out of everyone, <em>you chose me.</em>
+          </p>
+
+          <div class="hero-cta">
+            <a href="#letter" class="btn-primary">
+              <span>Read My Letter</span>
+              <i>↓</i>
+            </a>
+            <button id="quickHugBtn" class="btn-soft" type="button">
+              <span>Quick Forehead Kiss</span>
+              <i>😇</i>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>Password:</strong> 2024 — our year</span>
+            <span><strong>Promise:</strong> gentler with myself, gentler with your heart</span>
+          </div>
         </div>
-        <div class="stamp">OURS<br>FOREVER</div>
-      </div>
 
-      <div class="cover-side">J + G / 2024—∞</div>
-      <div class="scroll-hint"><span></span>scroll to our story</div>
+        <div class="hero-visual">
+          <div class="arch-backdrop" aria-hidden="true"></div>
+          <div class="arch-frame" id="heroFrame">
+            <img src="assets/14.gif" alt="Cute couple hug">
+            <div class="arch-caption">
+              <span class="script-note">you chose me — I'll honor that.</span>
+            </div>
+          </div>
+          <div class="floating-chip chip-top">♡ You are my favorite person</div>
+          <div class="floating-chip chip-bottom">✦ Sorry for making you hurt</div>
+        </div>
+      </div>
     </section>
 
-    <!-- A moving ticker instead of generic cards -->
+    <!-- SILK RIBBON MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>YOU ARE MY FAVORITE NOTIFICATION</span><b>✦</b>
-        <span>YOU ARE MY SAFE PLACE</span><b>♡</b>
-        <span>TWO YEARS, STILL YOU</span><b>✦</b>
-        <span>MY FAVORITE HUMAN</span><b>♡</b>
-        <span>YOU ARE MY FAVORITE NOTIFICATION</span><b>✦</b>
-        <span>YOU ARE MY SAFE PLACE</span><b>♡</b>
+        <span>I AM SORRY JAAN</span><b>✦</b>
+        <span>NO MORE TALKING DOWN ON MYSELF</span><b>♡</b>
+        <span>I RESPECT YOUR CHOICE</span><b>✦</b>
+        <span>YOU CHOSE ME &amp; THAT MEANS EVERYTHING</span><b>♡</b>
+        <span>I AM SORRY JAAN</span><b>✦</b>
+        <span>NO MORE TALKING DOWN ON MYSELF</span><b>♡</b>
+        <span>I RESPECT YOUR CHOICE</span><b>✦</b>
+        <span>YOU CHOSE ME &amp; THAT MEANS EVERYTHING</span><b>♡</b>
       </div>
     </div>
 
-    <!-- =========================================
-         LETTER
-    ========================================== -->
-    <section id="letter" class="letter-section">
-      <div class="section-label">01 / the letter</div>
-
-      <div class="letter-layout">
-        <div class="letter-aside">
-          <p class="hand">Dear<br>Jaan 😇,</p>
-          <div class="vertical-word">FROM MY HEART</div>
+    <!-- SECTION 01: THE APOLOGY LETTER -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">01 · Straight From My Heart</span>
+          <h2>An Honest <em>Apology</em></h2>
+          <p>No excuses. Just everything I want to say while holding your hands.</p>
         </div>
 
-        <article class="letter" data-motion>
-          <p class="lead">I still think it's funny that we started as two strangers on Instagram.</p>
+        <div class="stationery-card">
+          <div class="stationery-top">
+            <span class="stationery-seal">G ♡ J</span>
+            <span class="stationery-date">Written for Jaan 😇</span>
+          </div>
 
+          <div class="letter-grid">
+            <aside class="letter-side">
+              <p class="script-salutation">Dear<br>Jaan 😇,</p>
+              <div class="side-divider"></div>
+              <p class="side-caption">
+                Please read this slowly.<br>
+                Every word is real.
+              </p>
+            </aside>
 
-          <p>Somewhere along the way, your name became one of my favorite things to see on my screen. You became part of my routine, part of my thoughts, part of the random little things I wanted to tell someone.</p>
+            <article class="letter-body">
+              <p class="lead">
+                I know I upset you, and you have every single reason to be mad at me right now.
+              </p>
 
-          <blockquote>“And suddenly, someone who wasn't even in my life became a piece of the life I imagined.”</blockquote>
+              <p>
+                I said bad things about myself again — even though I already know how much you dislike it whenever I talk down on myself. You've told me before not to do that, and instead of listening and protecting your peace, I let my own negativity spill out and hurt you.
+              </p>
 
-          <p>We've had beautiful days and difficult ones. We've laughed, missed each other, misunderstood each other, gotten angry, made up, and found our way back. I know I have not always handled everything perfectly. I know some of my reactions have hurt you.</p>
+              <blockquote class="letter-quote">
+                “When I speak badly about myself, I'm not just hurting myself — I'm questioning your choice. Because you chose me.”
+              </blockquote>
 
-          <p>For this anniversary, I don't want to make a huge promise about becoming perfect overnight. I want to promise something more honest: I want to keep becoming better at loving you. More patience. Better communication. Less reacting. More listening. More reassurance. More peace.</p>
+              <p>
+                That's the part I'm truly ashamed of, Jaan. Out of everyone in the world, you chose to love me, trust me, and stand beside me. Calling myself worthless or putting myself down is like saying your heart made a bad choice — and that is unfair to you and disrespectful to the love you give me every day.
+              </p>
 
-          <p>Because you deserve to feel loved, not just hear that you are loved.</p>
+              <p>
+                You don't deserve to constantly reassure someone who refuses to see what you see in him. You deserve a partner who stands tall because he has <em>you</em> in his corner — someone who treats himself with kindness because he belongs to you.
+              </p>
 
-          <p>And if someday we're looking back at this page from a completely different life, I hope we laugh at how dramatic we were and remember that this was the little corner of the internet where I tried to tell you how much you meant to me.</p>
+              <p>
+                I'm not asking you to magically stop feeling hurt in two seconds. I just want you to know that I genuinely understand why it bothered you, I hate that I made you feel like your choice wasn't valued, and I promise to catch myself before I ever talk badly about myself like that again.
+              </p>
 
-          <p>Happy second anniversary, my girl. Thank you for every tiny moment that became a memory.</p>
+              <p>
+                Thank you for caring enough to get angry when I'm cruel to myself. Only someone who truly loves me would guard my heart like that.
+              </p>
 
-          <p class="letter-sign">Love,<br><span>Kalyan</span></p>
-        </article>
+              <div class="letter-sign">
+                <span>So sorry, my girl.</span>
+                <strong>Yours always, Kalyan ♡</strong>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- =========================================
-         GIF GALLERY — magazine cutout layout
-    ========================================== -->
-    <section id="gallery" class="gallery-section">
-      <div class="section-label light">02 / the little things</div>
-      <div class="gallery-head">
-        <h2>Things that<br><em>make me smile.</em></h2>
-        <p>Not every memory needs a date. Some just need a feeling.</p>
-      </div>
-
-      <div class="cutout-grid">
-        <figure class="cutout c1">
-          <div class="tape"></div>
-          <img src="assets/1.gif" alt="Cute couple hugging">
-          <figcaption>“come here.”</figcaption>
-        </figure>
-
-        <figure class="cutout c2">
-          <div class="tape"></div>
-          <img src="assets/2.gif" alt="Cute couple">
-          <figcaption>my comfort person.</figcaption>
-        </figure>
-
-        <figure class="cutout c3">
-          <div class="tape"></div>
-          <img src="assets/3.gif" alt="Cute couple">
-          <figcaption>little moments.</figcaption>
-        </figure>
-
-        <figure class="cutout c4">
-          <div class="tape"></div>
-          <img src="assets/4.gif" alt="Cute couple">
-          <figcaption>Your Sleepy words.</figcaption>
-        </figure>
-
-        <figure class="cutout c5">
-          <div class="tape"></div>
-          <img src="assets/5.gif" alt="Cute couple">
-          <figcaption>wifey energy.</figcaption>
-        </figure>
-
-        <figure class="cutout c6">
-          <div class="tape"></div>
-          <img src="assets/7.gif" alt="Cute couple">
-          <figcaption>you make my heart silly.</figcaption>
-        </figure>
-
-        <figure class="cutout c7">
-          <div class="tape"></div>
-          <img src="assets/8.gif" alt="Cute couple">
-          <figcaption>wifey ji, please love me more 😟.</figcaption>
-        </figure>
-
-        <figure class="cutout c8">
-          <div class="tape"></div>
-          <img src="assets/9.gif" alt="Cute couple">
-          <figcaption>still choosing you when situation is worst.</figcaption>
-        </figure>
-
-        <figure class="cutout c9">
-          <div class="tape"></div>
-          <img src="assets/10.gif" alt="Cute couple">
-          <figcaption>miss you. a lot. Jaan 😇</figcaption>
-        </figure>
-
-        <figure class="cutout c10">
-          <div class="tape"></div>
-          <img src="assets/11.gif" alt="Cute couple">
-          <figcaption>two weirdos.</figcaption>
-        </figure>
-
-        <figure class="cutout c11">
-          <div class="tape"></div>
-          <img src="assets/12.gif" alt="Cute couple">
-          <figcaption>one better hug.</figcaption>
-        </figure>
-
-        <figure class="cutout c12">
-          <div class="tape"></div>
-          <img src="assets/13.gif" alt="Cute couple">
-          <figcaption>my favorite girl.</figcaption>
-        </figure>
-
-        <figure class="cutout c13">
-          <div class="tape"></div>
-          <img src="assets/14.gif" alt="Cute couple">
-          <figcaption>home.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- =========================================
-         INTERACTIVE "WHY YOU"
-    ========================================== -->
-    <section class="why-section">
-      <div class="section-label">03 / why you</div>
-      <div class="why-layout">
-        <div>
-          <h2>There are<br><em>too many reasons.</em></h2>
-          <p class="why-intro">So I put a few of them in little doors. Open whichever one you want.</p>
+    <!-- SECTION 02: WHAT I REALIZED & PROMISE YOU -->
+    <section id="promises" class="section promises-section">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="section-kicker">02 · What I Realized</span>
+            <h2>Four Promises <em>I'm Keeping</em></h2>
+          </div>
+          <p>Tap any card to read the full promise I made to you today.</p>
         </div>
 
-        <div class="doors">
-          <button class="door" data-message="Because somehow your smile can turn a completely normal day into a good one.">
-            <span>01</span><strong>your smile</strong><i>↗</i>
+        <div class="promise-grid">
+          <button
+            class="promise-card"
+            type="button"
+            data-title="Respecting Your Choice"
+            data-message="You chose me with your whole heart, Jaan. Talking badly about myself is talking badly about the person you love. From today on, I'll protect the value of your choice."
+          >
+            <div class="promise-top">
+              <span class="promise-num">01</span>
+              <span class="promise-icon">💍</span>
+            </div>
+            <h3>Respecting your choice</h3>
+            <p>Never insulting the person you chose to love.</p>
+            <span class="promise-link">Read note <i>→</i></span>
           </button>
-          <button class="door" data-message="Because you became the person I want to tell the stupid little details of my day to.">
-            <span>02</span><strong>your presence</strong><i>↗</i>
+
+          <button
+            class="promise-card"
+            type="button"
+            data-title="No More Self-Hate"
+            data-message="I know you hate hearing me say negative things about myself. When my head gets noisy, I'll tell you what I'm feeling honestly instead of tearing myself down."
+          >
+            <div class="promise-top">
+              <span class="promise-num">02</span>
+              <span class="promise-icon">🤍</span>
+            </div>
+            <h3>No more self-hate</h3>
+            <p>Stopping negative talk before it reaches your ears.</p>
+            <span class="promise-link">Read note <i>→</i></span>
           </button>
-          <button class="door" data-message="Because even when distance is annoying, knowing you are there makes the world feel less lonely.">
-            <span>03</span><strong>your heart</strong><i>↗</i>
+
+          <button
+            class="promise-card"
+            type="button"
+            data-title="Seeing Through Your Eyes"
+            data-message="Whenever I start doubting myself, I promise to remember how softly you look at me and trust your faith in me instead of my insecurities."
+          >
+            <div class="promise-top">
+              <span class="promise-num">03</span>
+              <span class="promise-icon">🌸</span>
+            </div>
+            <h3>Trusting your love</h3>
+            <p>Believing you when you say I'm enough for you.</p>
+            <span class="promise-link">Read note <i>→</i></span>
           </button>
-          <button class="door" data-message="Ur lucky to have a husband like me. 😎">
-            <span>04</span><strong>Your Husband</strong><i>↗</i>
+
+          <button
+            class="promise-card"
+            type="button"
+            data-title="Protecting Your Peace"
+            data-message="You shouldn't have to feel sad or stressed because I was being harsh on myself. My job is to be your safe place, your warmth, and your peace."
+          >
+            <div class="promise-top">
+              <span class="promise-num">04</span>
+              <span class="promise-icon">🕊️</span>
+            </div>
+            <h3>Protecting your peace</h3>
+            <p>Being your calm, reassuring person every single day.</p>
+            <span class="promise-link">Read note <i>→</i></span>
           </button>
         </div>
       </div>
     </section>
 
-
-
-    <!-- =========================================
-         FOUR PRIVATE FILMS
-    ========================================== -->
-    <section id="films" class="films-section">
-      <div class="film-glow film-glow-a"></div>
-      <div class="film-glow film-glow-b"></div>
-
-      <div class="section-label">06 / our little films</div>
-
-      <div class="films-heading">
-        <div>
-          <p class="eyebrow">press play when you're ready</p>
-          <h2>Four tiny<br><em>pieces of us.</em></h2>
-        </div>
-       
-      </div>
-
-      <div class="film-grid">
-        <article class="film-card">
-          <div class="film-number">FILM 01</div>
-          <div class="film-screen">
-            <video class="memory-video" preload="metadata" playsinline>
-              <source src="vdo1.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" aria-label="Play video 1"><span>▶</span></button>
-            <div class="video-caption">Your Pics 💝</div>
+    <!-- SECTION 03: MEMORIES / GIF GALLERY -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="section-kicker">03 · Us In Little Moments</span>
+            <h2>Reasons I'll Never<br><em>Take Us Lightly</em></h2>
           </div>
-          <h3>How i react for every pic which u send me 😊💝</h3>
-          <p>A little memory I want to keep forever.</p>
-        </article>
-
-        <article class="film-card film-offset">
-          <div class="film-number">FILM 02</div>
-          <div class="film-screen">
-            <video class="memory-video" preload="metadata" playsinline>
-              <source src="vd2.mp4" type="video/mp4">
-              <source src="vdo2.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" aria-label="Play video 2"><span>▶</span></button>
-            <div class="video-caption">chapter two</div>
-          </div>
-          <h3>The bgm for my thoughts of u </h3>
-          <p>The moments that make absolutely no sense to anyone else.</p>
-        </article>
-
-        <article class="film-card">
-          <div class="film-number">FILM 03</div>
-          <div class="film-screen">
-            <video class="memory-video" preload="metadata" playsinline>
-              <source src="vdo3.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" aria-label="Play video 3"><span>▶</span></button>
-            <div class="video-caption">chapter three</div>
-          </div>
-          <h3>Shayari</h3>
-          
-        </article>
-
-        <article class="film-card film-offset">
-          <div class="film-number">FILM 04</div>
-          <div class="film-screen">
-            <video class="memory-video" preload="metadata" playsinline>
-              <source src="vdo 4.mp4" type="video/mp4">
-              <source src="vdo4.mp4" type="video/mp4">
-            </video>
-            <button class="video-play" aria-label="Play video 4"><span>▶</span></button>
-            <div class="video-caption">chapter four</div>
-          </div>
-          <h3>Without this shayari feels ntg💝</h3>
-          
-        </article>
-      </div>
-
-      
-    </section>
-
-    <!-- =========================================
-         LOVE QUEST — A LITTLE GAME FOR JAAN
-    ========================================== -->
-    <section id="game" class="game-section love-quest">
-      <div class="section-label">07 / a little game for jaan</div>
-
-      <div class="quest-heading">
-        <div>
-          <p class="game-kicker">Jaan's tiny love quest</p>
-          <h2>Choose our<br><em>perfect day.</em></h2>
-        </div>
-        <p>
-          No wrong answers. Every choice makes a tiny version of “us”.
-          Pick three things and I'll reveal your surprise at the end.
-        </p>
-      </div>
-
-      <div class="quest-shell" data-motion id="questShell">
-        <div class="quest-top">
-          <span id="questStep">CHOICE 01 / 03</span>
-          <span id="questHearts">♡ ♡ ♡</span>
+          <p>Tap any polaroid to zoom in — every single one reminds me how lucky I am to be yours.</p>
         </div>
 
-        <div class="quest-content" id="questContent">
-          <div class="quest-intro">
-            <div class="quest-emoji">😇</div>
-            <h3>Okay Jaan…<br>let's plan a little day together.</h3>
-            <p>Pick whatever feels most like us.</p>
-            <button class="quest-start" id="startQuest">let's go ♡</button>
-          </div>
-        </div>
+        <div class="polaroid-grid">
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/1.gif" alt="Cute couple hugging" loading="lazy"></div>
+            <figcaption>“come here, let me hold you.”</figcaption>
+          </figure>
 
-        <div class="quest-bottom">
-          <span id="questMessage">made especially for you</span>
-          <span>G + J / 02</span>
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/2.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>my favorite comfort person.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/3.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>the little moments I cherish.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/4.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>missing your sleepy voice.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/5.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>pure wifey energy.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/7.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>you make my heart silly.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/8.gif" alt="Cute couple apologizing" loading="lazy"></div>
+            <figcaption>wifey ji, please forgive me 😟</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/9.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>still choosing you through everything.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/10.gif" alt="Cute couple missing each other" loading="lazy"></div>
+            <figcaption>miss you so much, Jaan 😇</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/11.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>two weirdos meant to stay.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/12.gif" alt="Cute couple hugging" loading="lazy"></div>
+            <figcaption>one extra tight makeup hug.</figcaption>
+          </figure>
+
+          <figure class="polaroid">
+            <div class="polaroid-img"><img src="assets/13.gif" alt="Cute couple" loading="lazy"></div>
+            <figcaption>thank you for choosing me.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- =========================================
-         TIMELINE — horizontal-ish story cards
-    ========================================== -->
-    <section id="story" class="story-section">
-      <div class="section-label light">04 / our story</div>
-      <div class="story-title" data-motion>
-        <span>FROM</span>
-        <h2>strangers</h2>
-        <span>TO</span>
-        <h2><em>us.</em></h2>
-      </div>
+    <!-- SECTION 04: FOUR LITTLE FILMS -->
+    <section id="films" class="section films-section">
+      <div class="container">
+        <div class="section-head split light">
+          <div>
+            <span class="section-kicker gold">04 · Little Clips For You</span>
+            <h2>Four Pieces<br><em>Of My Heart</em></h2>
+          </div>
+          <p>Press play whenever you want — the background music pauses automatically while a video plays.</p>
+        </div>
 
-      <div class="story-line"></div>
+        <div class="film-grid">
+          <article class="film-card">
+            <div class="film-meta">
+              <span>FILM 01</span>
+              <span>Your Pics 💝</span>
+            </div>
+            <div class="film-screen">
+              <video class="memory-video" preload="metadata" playsinline>
+                <source src="vdo1.mp4" type="video/mp4">
+              </video>
+              <button class="video-play" type="button" aria-label="Play video 1"><span>▶</span></button>
+            </div>
+            <h3>How I react to every pic you send 😊💝</h3>
+            <p>A little reminder of how brightly you light up my whole mood.</p>
+          </article>
 
-      <div class="story-card s1">
-        <span class="story-num">01</span>
-        <h3>The first conversations</h3>
-        <p>Two strangers. Random messages. No idea where any of it was going.</p>
-      </div>
+          <article class="film-card">
+            <div class="film-meta">
+              <span>FILM 02</span>
+              <span>Chapter Two</span>
+            </div>
+            <div class="film-screen">
+              <video class="memory-video" preload="metadata" playsinline>
+                <source src="vdo2.mp4" type="video/mp4">
+              </video>
+              <button class="video-play" type="button" aria-label="Play video 2"><span>▶</span></button>
+            </div>
+            <h3>The BGM of my thoughts of you</h3>
+            <p>Every quiet moment still drifts straight back to you.</p>
+          </article>
 
-      <div class="story-card s2">
-        <span class="story-num">02</span>
-        <h3>The “wait… I like you” era</h3>
-        <p>Somewhere between all the talks, you stopped being just someone I knew.</p>
-      </div>
+          <article class="film-card">
+            <div class="film-meta">
+              <span>FILM 03</span>
+              <span>Chapter Three</span>
+            </div>
+            <div class="film-screen">
+              <video class="memory-video" preload="metadata" playsinline>
+                <source src="vdo3.mp4" type="video/mp4">
+              </video>
+              <button class="video-play" type="button" aria-label="Play video 3"><span>▶</span></button>
+            </div>
+            <h3>Shayari</h3>
+            <p>Words I saved only for my favorite person.</p>
+          </article>
 
-      <div class="story-card s3">
-        <span class="story-num">03</span>
-        <h3>We chose each other</h3>
-        <p>Distance made things harder, but it never made you less important.</p>
-      </div>
-
-      <div class="story-card s4">
-        <span class="story-num">04</span>
-        <h3>Year two</h3>
-        <p>More memories. More lessons. More reasons to keep choosing us.</p>
-      </div>
-
-      <div class="story-center-gif">
-        <img src="assets/3.gif" alt="Cute couple">
-        <span>02<br>years</span>
+          <article class="film-card">
+            <div class="film-meta">
+              <span>FILM 04</span>
+              <span>Chapter Four</span>
+            </div>
+            <div class="film-screen">
+              <video class="memory-video" preload="metadata" playsinline>
+                <source src="vdo4.mp4" type="video/mp4">
+              </video>
+              <button class="video-play" type="button" aria-label="Play video 4"><span>▶</span></button>
+            </div>
+            <h3>Without this, shayari feels incomplete 💝</h3>
+            <p>Because every line makes sense only when it's about you.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- =========================================
-         "IF I COULD GIVE YOU..." section
-    ========================================== -->
-   
+    <!-- SECTION 05: INTERACTIVE PEACE TREATY -->
+    <section id="quest" class="section quest-section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">05 · Make Up With Me</span>
+          <h2>Our Little <em>Peace Treaty</em></h2>
+          <p>Be completely honest — tell me how you're feeling and what I owe you to win back that smile.</p>
+        </div>
 
+        <div class="quest-shell" id="questShell">
+          <div class="quest-top">
+            <span id="questStep">STEP 01 / 03</span>
+            <span id="questHearts">♡ ♡ ♡</span>
+          </div>
 
-    <!-- =========================================
-         IMPRESS HER BUTTONS
-    ========================================== -->
-    <section class="button-section">
-      <div class="section-label">08 / buttons you should press</div>
-      <div class="button-head" data-motion>
-        <h2>Because sometimes<br><em>a button says it better.</em></h2>
-        <p>Go on. Press them. I made each one do something a little different.</p>
+          <div class="quest-content" id="questContent">
+            <div class="quest-intro">
+              <div class="quest-badge">🥺♡</div>
+              <h3>Okay Jaan…<br>let me make this right.</h3>
+              <p>Pick what feels true right now — zero pressure, all love.</p>
+              <button class="btn-primary" id="startQuest" type="button">
+                <span>Start Peace Treaty</span>
+                <i>→</i>
+              </button>
+            </div>
+          </div>
+
+          <div class="quest-bottom">
+            <span id="questMessage">signed in advance by your silly boy</span>
+            <span>G + J</span>
+          </div>
+        </div>
       </div>
-
-      <div class="button-grid">
-        <button class="magic-button coral" id="kissButton">
-          <span>01</span>
-          <strong>send a kiss</strong>
-          <i>♥</i>
-        </button>
-
-        <button class="magic-button navy" id="loveButton">
-          <span>02</span>
-          <strong>tell me you love me</strong>
-          <i>♡</i>
-        </button>
-
-        <button class="magic-button lavender" id="missButton">
-          <span>03</span>
-          <strong>i miss you</strong>
-          <i>✦</i>
-        </button>
-
-        <button class="magic-button cream" id="hugButton">
-          <span>04</span>
-          <strong>send a huge hug</strong>
-          <i>↗</i>
-        </button>
-
-        <button class="magic-button gold" id="complimentButton">
-          <span>05</span>
-          <strong>compliment me</strong>
-          <i>★</i>
-        </button>
-
-        <button class="magic-button dark" id="secretButton">
-          <span>06</span>
-          <strong>secret button</strong>
-          <i>?</i>
-        </button>
-      </div>
-
     </section>
 
-    <!-- =========================================
-         BUTTON MESSAGE STAGE
-    ========================================== -->
-    <section class="button-finale" id="buttonFinale">
-      <div class="button-finale-orbit">♡</div>
-      <p class="eyebrow">and one last thing</p>
-      <h2 id="buttonFinaleTitle">You pressed the buttons.<br><em>Now read this.</em></h2>
-      <p id="buttonFinaleText">
-        Every silly little button above was just an excuse to tell you something simple:
-        I'm very, very lucky that you're my person.
-      </p>
-      <div class="finale-line"><span></span><b>J</b><span></span></div>
+    <!-- SECTION 06: TAP WHENEVER YOU NEED BUTTONS -->
+    <section id="buttons" class="section buttons-section">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <span class="section-kicker">06 · Buttons For My Girl</span>
+            <h2>Tap Whenever<br><em>You Need One</em></h2>
+          </div>
+          <p>Each button sends a little piece of comfort straight to the message box below.</p>
+        </div>
+
+        <div class="button-grid">
+          <button class="magic-button tone-rose" id="sorryButton" type="button">
+            <span>01</span>
+            <strong>say sorry again</strong>
+            <i>🥺</i>
+          </button>
+
+          <button class="magic-button tone-wine" id="choiceButton" type="button">
+            <span>02</span>
+            <strong>about your choice</strong>
+            <i>💍</i>
+          </button>
+
+          <button class="magic-button tone-blush" id="kissButton" type="button">
+            <span>03</span>
+            <strong>forehead kiss</strong>
+            <i>😇</i>
+          </button>
+
+          <button class="magic-button tone-cream" id="hugButton" type="button">
+            <span>04</span>
+            <strong>huge makeup hug</strong>
+            <i>🫂</i>
+          </button>
+
+          <button class="magic-button tone-gold" id="complimentButton" type="button">
+            <span>05</span>
+            <strong>why i adore you</strong>
+            <i>✦</i>
+          </button>
+
+          <button class="magic-button tone-plum" id="secretButton" type="button">
+            <span>06</span>
+            <strong>one final promise</strong>
+            <i>♡</i>
+          </button>
+        </div>
+
+        <div class="button-finale" id="buttonFinale">
+          <span class="section-kicker gold">For Jaan</span>
+          <h3 id="buttonFinaleTitle">Tap any button above,<br><em>my love.</em></h3>
+          <p id="buttonFinaleText">
+            Every single one is just another way of saying: I'm sorry for hurting you by putting myself down, and I'm so grateful you chose me.
+          </p>
+          <div class="finale-signature">G <span>♡</span> J</div>
+        </div>
+      </div>
     </section>
 
-    <!-- =========================================
-         FINAL — deliberately different from previous
-    ========================================== -->
+    <!-- SECTION 07: FINAL FORGIVENESS ASK -->
     <section id="ending" class="ending">
-      <div class="ending-stars"></div>
-      <div class="aurora aurora-one"></div>
-      <div class="aurora aurora-two"></div>
-      <div class="moon"></div>
+      <div class="ending-glow" aria-hidden="true"></div>
+      <div class="ending-inner">
+        <span class="section-kicker gold">The Last Question</span>
 
-      <div class="ending-inner" data-motion>
-        <p class="issue light-text">THE LAST PAGE</p>
         <div class="final-gif">
           <img src="assets/12.gif" alt="Cute couple hug">
         </div>
 
-        <p class="final-small">If you ever wonder where my heart is…</p>
-        <h2>it's still<br><em>with you.</em></h2>
+        <p class="final-small" id="endingSmall">No pressure, Jaan — take all the time you need…</p>
+        <h2 id="endingTitle">Will you forgive<br><em>your silly boy?</em></h2>
+        <p class="final-copy" id="endingCopy">
+          I promise to treat myself better — because the boy you chose deserves to be loved gently, too.
+        </p>
 
-        <div class="final-date">14 — 08 — 2026</div>
+        <div class="ending-actions" id="endingActions">
+          <button id="forgiveBtn" class="btn-forgive" type="button">
+            <span>Yes, I forgive you</span>
+            <b>♡</b>
+          </button>
+          <button id="stillMadBtn" class="btn-mad" type="button">
+            <span>Still a little mad</span>
+          </button>
+        </div>
 
-        <button id="forever" class="forever">
-          <span>make a wish</span>
-          <b>✦</b>
-        </button>
-
-        <p class="end-note">Happy 2nd anniversary, Jaan 😇 ♡<br>Here's to the chapters we haven't written yet.</p>
+        <p class="end-note">Made with all my heart for Jaan 😇 · Forever proud to be your choice</p>
       </div>
     </section>
 
   </div>
 
-  <!-- MODAL -->
-  <div id="messageModal" class="modal">
+  <!-- MODAL FOR PROMISE CARDS -->
+  <div id="messageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <button id="closeModal" class="close">×</button>
+      <button id="closeModal" class="close" type="button" aria-label="Close modal">×</button>
       <span class="modal-symbol">♡</span>
-      <p class="micro">a little thing I wanted you to know</p>
+      <p class="eyebrow dark" id="modalTitle">A Promise For You</p>
       <p id="messageText"></p>
-      <button id="modalOkay" class="okay">keep it ♡</button>
+      <button id="modalOkay" class="btn-primary" type="button">Keep This Promise ♡</button>
     </div>
   </div>
 
   <!-- PHOTO LIGHTBOX -->
-  <div id="lightbox" class="lightbox">
-    <button id="closeLightbox" class="close">×</button>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Memory preview">
+    <button id="closeLightbox" class="close light" type="button" aria-label="Close preview">×</button>
     <img id="lightboxImage" src="" alt="">
     <p id="lightboxCaption"></p>
   </div>
 
+  <!-- TOAST NOTIFICATION -->
+  <div id="loveToast" class="love-toast" role="status" aria-live="polite">
+    <span>😇</span>
+    <p id="toastText"></p>
+  </div>
+
   <script src="script.js"></script>
   <script>
-fetch("/api/visit", {
-  method: "POST"
-})
-.then(response => response.json())
-.then(data => {
-  console.log("Visit result:", data);
-})
-.catch(error => {
-  console.error("Visit error:", error);
-});
-</script>
-
+    fetch("/api/visit", {
+      method: "POST"
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log("Visit result:", data);
+    })
+    .catch(error => {
+      console.error("Visit error:", error);
+    });
+  </script>
 </body>
 </html>
